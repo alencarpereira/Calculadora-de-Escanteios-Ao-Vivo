@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Escanteios Ao Vivo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>📊 Calculadora de Escanteios Ao Vivo</h1>
+
+        <!-- ===================== INFORMAÇÕES DO JOGO ===================== -->
+        <section class="game-info">
+            <h2>Informações do Jogo</h2>
+
+            <div class="placar">
+                <label>Time da Casa 🔵</label>
+                <input type="number" id="golsCasa" placeholder="Gols Casa" min="0">
+
+                <label>Time Visitante 🔴</label>
+                <input type="number" id="golsVisitante" placeholder="Gols Visitante" min="0">
+            </div>
+
+            <div class="minuto">
+                <label>Minuto Atual ⏱️</label>
+                <input type="number" id="minuto" placeholder="Ex: 57" min="0" max="90">
+            </div>
+
+            <div class="favoritismo">
+                <label>Favoritismo (Casa x Visitante)</label>
+                <div class="sliders">
+                    <input type="range" id="favCasa" min="0" max="100" value="60" oninput="atualizarFavoritismo()">
+                    <input type="range" id="favVisitante" min="0" max="100" value="40" oninput="atualizarFavoritismo()">
+                </div>
+                <p id="favValores">Casa: 60% — Visitante: 40%</p>
+
+                <div id="favoritoBox" class="favorito-box">
+                    🏆 <span id="favoritoTexto">Favorito: Casa</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== ESTATÍSTICAS ATUAIS ===================== -->
+        <section class="tempo-section">
+            <h2>Estatísticas Atuais</h2>
+
+            <label>Escanteios da Casa</label>
+            <input type="number" id="escCasa" placeholder="Ex: 5">
+
+            <label>Escanteios do Visitante</label>
+            <input type="number" id="escVisitante" placeholder="Ex: 3">
+
+            <label>Finalizações da Casa</label>
+            <input type="number" id="finalizacoesCasa" placeholder="Ex: 7">
+
+            <label>Finalizações do Visitante</label>
+            <input type="number" id="finalizacoesVisitante" placeholder="Ex: 4">
+
+            <label>Chutes no Gol da Casa</label>
+            <input type="number" id="chutesGolCasa" placeholder="Ex: 4">
+
+            <label>Chutes no Gol do Visitante</label>
+            <input type="number" id="chutesGolVisitante" placeholder="Ex: 2">
+
+            <!-- ===== NOVOS CAMPOS ===== -->
+            <h3>📈 Indicadores de Pressão</h3>
+
+            <label>Ataques da Casa</label>
+            <input type="number" id="ataquesCasa" placeholder="Ex: 45">
+
+            <label>Ataques do Visitante</label>
+            <input type="number" id="ataquesVisitante" placeholder="Ex: 38">
+
+            <label>Ataques Perigosos da Casa</label>
+            <input type="number" id="ataquesPerigososCasa" placeholder="Ex: 20">
+
+            <label>Ataques Perigosos do Visitante</label>
+            <input type="number" id="ataquesPerigososVisitante" placeholder="Ex: 15">
+
+            <label>Posse de Bola da Casa (%)</label>
+            <input type="number" id="posseCasa" placeholder="Ex: 55" min="0" max="100">
+
+            <label>Posse de Bola do Visitante (%)</label>
+            <input type="number" id="posseVisitante" placeholder="Ex: 45" min="0" max="100">
+        </section>
+
+        <!-- ===================== ODDS (opcional) ===================== -->
+        <section class="odds-section">
+            <h2>Odds de Escanteios (opcional)</h2>
+
+            <label>Mercado (ex: Over 9.5)</label>
+            <input type="text" id="mercado" placeholder="Ex: Over 9.5">
+
+            <label>Limite Numérico (Threshold)</label>
+            <input type="number" id="threshold" placeholder="Ex: 10">
+        </section>
+
+        <!-- ===================== BOTÕES ===================== -->
+        <div class="buttons">
+            <button id="btnExemplo">Preencher Exemplo</button>
+            <button id="btnGerar">Gerar Análise</button>
+            <button id="btnLimpar">Limpar Campos</button>
+        </div>
+
+        <!-- ===================== RESULTADO ===================== -->
+        <section class="resultado">
+            <h2>📈 Resultado da Análise</h2>
+            <div id="saida"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
